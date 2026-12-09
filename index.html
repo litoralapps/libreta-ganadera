@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F3D2B">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Libreta Ganadera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#1F3D2B; --verde2:#2B5039; --verde-claro:#E3EEE5; --trigo:#C8963E; --trigo-claro:#E3C58C;
+  --fondo:#F5F1E8; --blanco:#FFFFFF; --texto:#1E241F; --gris:#5C635D; --gris2:#3B423C;
+  --borde:#D6CFBF; --borde2:#E4DDCD; --ok:#2E7D46; --rojo:#B3362B; --ambar:#9A6A12;
+  --radio:12px; --nav-h:68px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--fondo);color:var(--texto);font-size:17px;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.oculto{display:none!important}
+.sr{position:absolute;left:-9999px}
+
+/* ---------- Formularios ---------- */
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo label{font-size:15px;font-weight:600}
+.input{height:54px;border:1.5px solid var(--borde);border-radius:var(--radio);padding:0 16px;font-size:18px;font-weight:500;background:var(--blanco);width:100%}
+.input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--trigo);outline-offset:1px}
+select.input{appearance:none;background:var(--blanco) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235C635D' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.clave-wrap{position:relative}
+.clave-wrap .input{padding-right:56px}
+.ojo{position:absolute;right:5px;top:5px;width:44px;height:44px;border:0;background:none;color:var(--gris);display:flex;align-items:center;justify-content:center}
+.check{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--gris2);min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--verde)}
+.btn{height:56px;border:0;border-radius:var(--radio);background:var(--verde);color:#fff;font-size:18px;font-weight:700;width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.trigo{background:var(--trigo);color:var(--texto)}
+.btn.borde{background:var(--blanco);color:var(--verde);border:1.5px solid var(--verde)}
+.btn.chico{height:46px;font-size:16px;width:auto;padding:0 18px}
+.btn.peligro{background:var(--blanco);color:var(--rojo);border:1.5px solid var(--rojo)}
+.error{background:#F6E3E1;color:#7A2A22;border-radius:10px;padding:12px 14px;font-size:15px;font-weight:500}
+.aviso{background:#F4EAD6;color:#5E4210;border-radius:10px;padding:12px 14px;font-size:15px}
+.ayuda{font-size:14px;color:var(--gris)}
+
+/* ---------- Login ---------- */
+#v-login{min-height:100%;display:flex;flex-direction:column}
+.hero{position:relative;background:var(--verde);overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 28px 34px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-txt{position:relative}
+.hero .est{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--trigo-claro)}
+.hero h1{font-weight:800;font-size:44px;line-height:1;color:#fff;margin-top:8px}
+.login-form{flex:1;display:flex;flex-direction:column;gap:18px;padding:30px 28px 24px;width:100%;max-width:460px;margin:0 auto}
+.login-form h2{font-size:26px;color:var(--verde)}
+.pie-login{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--gris);text-align:center}
+@media (min-width:900px){
+  #v-login{flex-direction:row}
+  .hero{flex:1.1;min-height:100vh;padding:0 64px 64px}
+  .hero h1{font-size:76px}
+  .login-form{flex:1;justify-content:center;max-width:none;padding:48px 10vw}
+  .login-form>*{max-width:420px;width:100%}
+  .pie-login{margin-top:24px;justify-content:flex-start}
+}
+
+/* ---------- App ---------- */
+#v-app{min-height:100%;display:flex;flex-direction:column;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
+.barra{background:var(--verde);color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:10}
+.barra .titulo{display:flex;align-items:center;gap:8px}
+.barra h1{font-size:22px;font-weight:800}
+.btn-volver{width:44px;height:44px;margin-left:-10px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center}
+.chip-usuario{display:flex;align-items:center;gap:8px;border:1px solid #ffffff40;background:none;color:#fff;border-radius:99px;padding:6px 12px 6px 6px;font-size:14px;font-weight:600;min-height:44px}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--trigo);color:var(--texto);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.contenido{padding:18px 20px 28px;width:100%;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--blanco);border:1px solid var(--borde2);border-radius:16px;padding:16px}
+.card h2{font-size:18px;color:var(--verde);margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.accion{height:84px;border:1.5px solid var(--borde);border-radius:14px;background:var(--blanco);color:var(--verde);font-size:16px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.accion.fuerte{background:var(--trigo);border-color:var(--trigo);color:var(--texto)}
+.accion:disabled{opacity:.5}
+.saludo{font-size:15px;color:var(--gris)}
+.saludo b{display:block;font-family:Archivo,sans-serif;font-size:28px;color:var(--verde)}
+
+nav.menu{position:fixed;left:0;right:0;bottom:0;background:var(--blanco);border-top:1px solid var(--borde2);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav.menu button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px 12px;font-size:13px;font-weight:500;color:var(--gris);min-height:var(--nav-h)}
+nav.menu button.activo{color:var(--verde);font-weight:700}
+nav.menu button.activo svg{stroke:var(--verde)}
+nav.menu .logo-nav{display:none}
+
+@media (min-width:900px){
+  #v-app{padding-bottom:0;padding-left:240px}
+  nav.menu{top:0;right:auto;width:240px;flex-direction:column;border-top:0;border-right:1px solid var(--borde2);padding:20px 12px;gap:4px}
+  nav.menu .logo-nav{display:block;font-family:Archivo,sans-serif;font-weight:800;font-size:22px;color:var(--verde);padding:8px 12px 20px;line-height:1.1}
+  nav.menu button{flex:0;flex-direction:row;gap:12px;justify-content:flex-start;padding:12px 14px;border-radius:10px;font-size:16px;min-height:48px}
+  nav.menu button.activo{background:var(--verde-claro)}
+  .contenido{padding:28px 32px}
+  .grid2.amplio{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* ---------- Usuarios ---------- */
+.lista .fila{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid #EFEAE0;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left}
+.lista .fila:last-child{border-bottom:0}
+.lista .fila .info{flex:1;min-width:0}
+.lista .nombre{font-weight:700;font-size:16px}
+.lista .sub{font-size:14px;color:var(--gris)}
+.etiqueta{font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.e-admin{background:var(--verde);color:#fff}
+.e-carga{background:#F4EAD6;color:#5E4210}
+.e-consulta{background:#E4EAF2;color:#22476E}
+.e-off{background:#EEE;color:var(--gris)}
+.roles{display:flex;flex-direction:column;gap:8px}
+.rol-op{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--borde);border-radius:12px;padding:12px 14px;background:var(--blanco);cursor:pointer}
+.rol-op input{margin-top:3px;width:20px;height:20px;accent-color:var(--verde)}
+.rol-op b{display:block;font-size:16px}
+.rol-op span{font-size:14px;color:var(--gris)}
+.rol-op:has(input:checked){border-color:var(--verde);background:var(--verde-claro)}
+.clave-temp{font-family:ui-monospace,Menlo,monospace;font-size:30px;font-weight:700;letter-spacing:.08em;text-align:center;background:var(--fondo);border:1.5px dashed var(--trigo);border-radius:12px;padding:16px;color:var(--verde)}
+.reg{font-size:14px;padding:9px 0;border-bottom:1px solid #EFEAE0}
+.reg:last-child{border:0}
+
+/* ---------- Mensajes ---------- */
+#toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#1E241F;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:90%;text-align:center}
+#toast.ver{opacity:1;transform:translateX(-50%)}
+#cargando{position:fixed;inset:0;background:#F5F1E8CC;display:none;align-items:center;justify-content:center;z-index:60}
+#cargando.ver{display:flex}
+.spinner{width:44px;height:44px;border:4px solid var(--borde);border-top-color:var(--verde);border-radius:50%;animation:gira 0.8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+dialog{border:0;border-radius:18px;padding:0;width:min(440px,92vw);box-shadow:0 20px 60px #0004}
+dialog::backdrop{background:#0006}
+.modal{padding:22px;display:flex;flex-direction:column;gap:14px}
+.modal h2{font-size:22px;color:var(--verde)}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<section id="v-login" class="oculto" aria-label="Ingreso">
+  <div class="hero">
+    <svg aria-hidden="true" viewBox="0 0 390 330" preserveAspectRatio="xMidYMax slice">
+      <path d="M-20 250 C 90 200, 200 240, 410 170 L410 330 L-20 330 Z" fill="#2B5039"/>
+      <path d="M-20 285 C 110 250, 230 290, 410 235 L410 330 L-20 330 Z" fill="#355F44"/>
+      <path d="M-20 140 C 120 100, 250 150, 410 80" stroke="#C8963E" stroke-width="2" fill="none" opacity=".55"/>
+      <path d="M-20 160 C 120 120, 250 170, 410 100" stroke="#C8963E" stroke-width="2" fill="none" opacity=".3"/>
+      <circle cx="318" cy="70" r="26" fill="#C8963E" opacity=".9"/>
+    </svg>
+    <div class="hero-txt">
+      <div class="est" data-establecimiento></div>
+      <h1>Libreta<br>Ganadera</h1>
+    </div>
+  </div>
+  <form class="login-form" id="f-login" novalidate>
+    <div>
+      <h2>Ingresar</h2>
+      <p class="ayuda" style="margin:4px 0 0;font-size:15px">Con tu usuario y contraseña.</p>
+    </div>
+    <div id="login-error" class="error oculto" role="alert"></div>
+    <div class="campo">
+      <label for="l-usuario">Usuario</label>
+      <input id="l-usuario" class="input" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    </div>
+    <div class="campo">
+      <label for="l-clave">Contraseña</label>
+      <div class="clave-wrap">
+        <input id="l-clave" class="input" type="password" autocomplete="current-password" required>
+        <button type="button" class="ojo" aria-label="Mostrar contraseña" data-ojo="l-clave"></button>
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" id="l-mantener" checked> Mantener la sesión en este celular</label>
+    <button class="btn" id="b-login" type="submit">Ingresar</button>
+    <div class="pie-login">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span>Si te olvidaste la clave, pedile al administrador que te la reinicie.</span>
+    </div>
+  </form>
+</section>
+
+<!-- ================= APP ================= -->
+<div id="v-app" class="oculto">
+  <header class="barra">
+    <div class="titulo">
+      <button class="btn-volver oculto" id="b-volver" aria-label="Volver">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <h1 id="titulo-pantalla">Inicio</h1>
+    </div>
+    <button class="chip-usuario" id="b-cuenta" aria-label="Mi cuenta">
+      <span class="avatar" id="avatar"></span><span id="chip-nombre"></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- Inicio -->
+    <section class="contenido pantalla" id="p-inicio">
+      <div class="saludo"><span id="saludo-hora">Buen día,</span><b id="saludo-nombre"></b></div>
+      <div id="aviso-debe" class="aviso oculto"></div>
+      <div class="grid2 amplio">
+        <button class="accion fuerte" data-permiso="cargar" disabled>
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Cargar evento
+        </button>
+        <button class="accion" data-permiso="cargar" disabled>
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>Nueva vaca
+        </button>
+      </div>
+      <div class="card">
+        <h2>Rodeo</h2>
+        <p class="ayuda" style="margin:0">Las vacas, fichas y eventos se agregan en la parte 2.</p>
+      </div>
+    </section>
+
+    <section class="contenido pantalla oculto" id="p-evento"><div class="card"><h2>Cargar evento</h2><p class="ayuda" style="margin:0">Disponible en la parte 2.</p></div></section>
+    <section class="contenido pantalla oculto" id="p-estadisticas"><div class="card"><h2>Estadísticas</h2><p class="ayuda" style="margin:0">Disponible en la parte 3.</p></div></section>
+    <section class="contenido pantalla oculto" id="p-reportes"><div class="card"><h2>Reportes</h2><p class="ayuda" style="margin:0">Disponible en la parte 4.</p></div></section>
+
+    <!-- Cuenta -->
+    <section class="contenido pantalla oculto" id="p-cuenta">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span class="avatar" id="cuenta-avatar" style="width:52px;height:52px;font-size:20px"></span>
+          <div>
+            <div style="font-weight:700;font-size:19px" id="cuenta-nombre"></div>
+            <div class="ayuda"><span id="cuenta-usuario"></span> · <span id="cuenta-rol"></span></div>
+          </div>
+        </div>
+      </div>
+      <button class="btn borde" id="b-ir-clave">Cambiar mi contraseña</button>
+      <div data-permiso="usuarios" class="oculto" style="display:flex;flex-direction:column;gap:14px">
+        <button class="btn borde" id="b-ir-usuarios">Usuarios y permisos</button>
+        <button class="btn borde" id="b-ir-registro">Actividad reciente</button>
+      </div>
+      <button class="btn peligro" id="b-salir">Cerrar sesión</button>
+    </section>
+
+    <!-- Cambiar clave -->
+    <section class="contenido pantalla oculto" id="p-clave">
+      <form class="card" id="f-clave" novalidate style="display:flex;flex-direction:column;gap:16px;max-width:520px">
+        <h2 style="margin:0">Cambiar contraseña</h2>
+        <div id="clave-obligatoria" class="aviso oculto">Es tu primer ingreso o te reiniciaron la clave. Elegí una contraseña propia para seguir.</div>
+        <div id="clave-error" class="error oculto" role="alert"></div>
+        <div class="campo">
+          <label for="c-actual">Contraseña actual</label>
+          <div class="clave-wrap"><input id="c-actual" class="input" type="password" autocomplete="current-password"><button type="button" class="ojo" aria-label="Mostrar contraseña" data-ojo="c-actual"></button></div>
+        </div>
+        <div class="campo">
+          <label for="c-nueva">Contraseña nueva</label>
+          <div class="clave-wrap"><input id="c-nueva" class="input" type="password" autocomplete="new-password"><button type="button" class="ojo" aria-label="Mostrar contraseña" data-ojo="c-nueva"></button></div>
+          <span class="ayuda">Al menos 6 caracteres. Algo fácil de recordar para vos, difícil para otros.</span>
+        </div>
+        <div class="campo">
+          <label for="c-repite">Repetir contraseña nueva</label>
+          <input id="c-repite" class="input" type="password" autocomplete="new-password">
+        </div>
+        <button class="btn" type="submit" id="b-clave">Guardar contraseña</button>
+        <button class="btn peligro oculto" type="button" id="b-salir-clave">Salir</button>
+      </form>
+    </section>
+
+    <!-- Usuarios -->
+    <section class="contenido pantalla oculto" id="p-usuarios">
+      <button class="btn trigo" id="b-nuevo-usuario">+ Nuevo usuario</button>
+      <div class="card lista" id="lista-usuarios"></div>
+    </section>
+
+    <!-- Usuario: alta / edición -->
+    <section class="contenido pantalla oculto" id="p-usuario">
+      <form class="card" id="f-usuario" novalidate style="display:flex;flex-direction:column;gap:16px;max-width:620px">
+        <h2 style="margin:0" id="u-titulo">Nuevo usuario</h2>
+        <div id="u-error" class="error oculto" role="alert"></div>
+        <div class="campo">
+          <label for="u-nombre">Nombre y apellido</label>
+          <input id="u-nombre" class="input" maxlength="60" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="u-usuario">Usuario para ingresar</label>
+          <input id="u-usuario" class="input" maxlength="30" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="ej: martin">
+          <span class="ayuda">Sin espacios. Letras, números, punto o guion.</span>
+        </div>
+        <fieldset style="border:0;padding:0;margin:0" class="campo">
+          <legend style="font-size:15px;font-weight:600;margin-bottom:6px">¿Qué puede hacer?</legend>
+          <div class="roles">
+            <label class="rol-op"><input type="radio" name="u-rol" value="consulta"><div><b>Consulta</b><span>Solo mira fichas, estadísticas y reportes. Ideal para el veterinario o el contador.</span></div></label>
+            <label class="rol-op"><input type="radio" name="u-rol" value="carga" checked><div><b>Carga</b><span>Además carga vacas y eventos. Puede corregir solo lo que cargó en el día.</span></div></label>
+            <label class="rol-op"><input type="radio" name="u-rol" value="admin"><div><b>Administrador</b><span>Todo, incluido crear usuarios y borrar datos.</span></div></label>
+          </div>
+        </fieldset>
+        <label class="check oculto" id="u-activo-wrap"><input type="checkbox" id="u-activo"> Usuario activo (puede ingresar)</label>
+        <button class="btn" type="submit" id="b-guardar-usuario">Crear usuario</button>
+        <button class="btn borde oculto" type="button" id="b-reset">Reiniciar contraseña</button>
+      </form>
+    </section>
+
+    <!-- Registro -->
+    <section class="contenido pantalla oculto" id="p-registro">
+      <div class="card" id="lista-registro"></div>
+    </section>
+  </main>
+
+  <nav class="menu" aria-label="Menú principal">
+    <div class="logo-nav">Libreta<br>Ganadera</div>
+    <button data-ir="inicio" class="activo"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+    <button data-ir="evento" data-permiso="cargar"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Evento</button>
+    <button data-ir="estadisticas"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Estadísticas</button>
+    <button data-ir="reportes"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Reportes</button>
+  </nav>
+</div>
+
+<!-- Modal: clave temporal -->
+<dialog id="d-temporal">
+  <div class="modal">
+    <h2>Contraseña temporal</h2>
+    <p style="margin:0" id="t-texto"></p>
+    <div class="clave-temp" id="t-clave"></div>
+    <p class="ayuda" style="margin:0">Pasásela por un medio privado. Al entrar, la app le va a pedir que elija una propia. Esta clave no se vuelve a mostrar.</p>
+    <a class="btn" id="t-whatsapp" target="_blank" rel="noopener" style="text-decoration:none;background:#1E8E4E">Enviar por WhatsApp</a>
+    <button class="btn borde" id="t-copiar" type="button">Copiar</button>
+    <button class="btn borde" id="t-cerrar" type="button">Listo</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="cargando" aria-hidden="true"><div class="spinner"></div></div>
+
+<script>
+'use strict';
+/* =================== CONFIGURACIÓN =================== */
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbzcqpSVlILGs8oT37_gUwKIasZlu8w_xtR-4QPWKLkOrDG0ooZUS5psKybqDTSnyypn/exec',
+  ESTABLECIMIENTO: 'Establecimiento [NOMBRE]'
+};
+
+/* =================== UTILIDADES =================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iniciales = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase();
+const guardar = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const leer = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('ver');
+  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('ver'), 2800);
+}
+function cargando(on) { $('cargando').classList.toggle('ver', !!on); }
+function mostrarError(id, msg) { const e = $(id); e.textContent = msg || ''; e.classList.toggle('oculto', !msg); }
+
+const OJO = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const OJO_NO = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.7 9.7 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.9M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+document.querySelectorAll('[data-ojo]').forEach(b => {
+  b.innerHTML = OJO;
+  b.addEventListener('click', () => {
+    const i = $(b.dataset.ojo), ver = i.type === 'password';
+    i.type = ver ? 'text' : 'password';
+    b.innerHTML = ver ? OJO_NO : OJO;
+    b.setAttribute('aria-label', ver ? 'Ocultar contraseña' : 'Mostrar contraseña');
+  });
+});
+
+/* =================== API =================== */
+let SESION = leer('lg_sesion'); // { token, expira, usuario }
+
+async function api(accion, datos = {}) {
+  if (!navigator.onLine) throw { sinRed: true, message: 'No hay señal. Probá cuando tengas conexión.' };
+  let r;
+  try {
+    r = await fetch(CONFIG.API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // evita el preflight CORS
+      body: JSON.stringify({ accion, token: SESION && SESION.token, ...datos })
+    });
+  } catch (e) {
+    throw { sinRed: true, message: 'No se pudo conectar. Revisá la señal.' };
+  }
+  const d = await r.json().catch(() => ({ ok: false, error: 'Respuesta inválida del servidor' }));
+  if (!d.ok) {
+    if (d.codigo === 'SESION') { cerrarSesion(true); }
+    throw { codigo: d.codigo, message: d.error };
+  }
+  return d;
+}
+
+/* =================== SESIÓN =================== */
+function puede(permiso) { return !!(SESION && SESION.usuario.permisos.includes(permiso)); }
+
+function setSesion(d) {
+  SESION = { token: d.token || SESION.token, expira: d.expira || SESION.expira, usuario: d.usuario };
+  guardar('lg_sesion', SESION);
+}
+
+function cerrarSesion(vencida) {
+  SESION = null; guardar('lg_sesion', null);
+  $('v-app').classList.add('oculto');
+  $('v-login').classList.remove('oculto');
+  $('f-login').reset(); $('l-mantener').checked = true;
+  mostrarError('login-error', vencida ? 'Tu sesión venció. Ingresá de nuevo.' : '');
+}
+
+$('f-login').addEventListener('submit', async e => {
+  e.preventDefault();
+  const usuario = $('l-usuario').value.trim(), clave = $('l-clave').value;
+  if (!usuario || !clave) return mostrarError('login-error', 'Completá usuario y contraseña.');
+  mostrarError('login-error', '');
+  $('b-login').disabled = true; $('b-login').textContent = 'Ingresando…';
+  try {
+    const d = await api('login', { usuario, clave, mantener: $('l-mantener').checked });
+    setSesion(d);
+    entrarApp();
+  } catch (err) {
+    mostrarError('login-error', err.message);
+    $('l-clave').value = ''; $('l-clave').focus();
+  } finally {
+    $('b-login').disabled = false; $('b-login').textContent = 'Ingresar';
+  }
+});
+
+function entrarApp() {
+  $('v-login').classList.add('oculto');
+  $('v-app').classList.remove('oculto');
+  pintarUsuario();
+  if (SESION.usuario.debeCambiar) ir('clave'); else ir('inicio');
+}
+
+function pintarUsuario() {
+  const u = SESION.usuario;
+  const primer = String(u.nombre).split(' ')[0];
+  $('chip-nombre').textContent = primer;
+  $('avatar').textContent = $('cuenta-avatar').textContent = iniciales(u.nombre);
+  $('saludo-nombre').textContent = primer;
+  const h = new Date().getHours();
+  $('saludo-hora').textContent = h < 13 ? 'Buen día,' : h < 20 ? 'Buenas tardes,' : 'Buenas noches,';
+  $('cuenta-nombre').textContent = u.nombre;
+  $('cuenta-usuario').textContent = u.usuario;
+  $('cuenta-rol').textContent = u.rolNombre;
+  // Mostrar u ocultar según permisos
+  document.querySelectorAll('[data-permiso]').forEach(el => {
+    const ok = puede(el.dataset.permiso);
+    if (el.tagName === 'BUTTON' && el.classList.contains('accion')) return; // se habilitan en la parte 2
+    el.classList.toggle('oculto', !ok);
+  });
+}
+
+/* =================== NAVEGACIÓN =================== */
+const TITULOS = { inicio:'Inicio', evento:'Cargar evento', estadisticas:'Estadísticas', reportes:'Reportes',
+  cuenta:'Mi cuenta', clave:'Contraseña', usuarios:'Usuarios', usuario:'Usuario', registro:'Actividad' };
+const PADRE = { clave:'cuenta', usuarios:'cuenta', usuario:'usuarios', registro:'cuenta' };
+let actual = 'inicio';
+
+function ir(p) {
+  if (SESION && SESION.usuario.debeCambiar && p !== 'clave') p = 'clave';
+  actual = p;
+  document.querySelectorAll('.pantalla').forEach(s => s.classList.toggle('oculto', s.id !== 'p-' + p));
+  document.querySelectorAll('nav.menu [data-ir]').forEach(b => b.classList.toggle('activo', b.dataset.ir === p));
+  $('titulo-pantalla').textContent = TITULOS[p] || '';
+  $('b-volver').classList.toggle('oculto', !(PADRE[p] || p === 'cuenta'));
+  if (p === 'clave') prepararClave();
+  if (p === 'usuarios') cargarUsuarios();
+  if (p === 'registro') cargarRegistro();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('nav.menu [data-ir]').forEach(b => b.addEventListener('click', () => ir(b.dataset.ir)));
+$('b-volver').addEventListener('click', () => ir(PADRE[actual] || 'inicio'));
+$('b-cuenta').addEventListener('click', () => ir('cuenta'));
+$('b-ir-clave').addEventListener('click', () => ir('clave'));
+$('b-ir-usuarios').addEventListener('click', () => ir('usuarios'));
+$('b-ir-registro').addEventListener('click', () => ir('registro'));
+$('b-salir').addEventListener('click', () => { if (confirm('¿Cerrar sesión en este dispositivo?')) cerrarSesion(); });
+$('b-salir-clave').addEventListener('click', () => cerrarSesion());
+
+/* =================== CAMBIAR CLAVE =================== */
+function prepararClave() {
+  $('f-clave').reset(); mostrarError('clave-error', '');
+  const obligatoria = SESION.usuario.debeCambiar;
+  $('clave-obligatoria').classList.toggle('oculto', !obligatoria);
+  $('b-salir-clave').classList.toggle('oculto', !obligatoria);
+  document.querySelector('nav.menu').classList.toggle('oculto', obligatoria);
+  $('b-cuenta').classList.toggle('oculto', obligatoria);
+  $('b-volver').classList.toggle('oculto', obligatoria);
+}
+
+$('f-clave').addEventListener('submit', async e => {
+  e.preventDefault();
+  const actualC = $('c-actual').value, nueva = $('c-nueva').value, repite = $('c-repite').value;
+  if (!actualC || !nueva) return mostrarError('clave-error', 'Completá todos los campos.');
+  if (nueva.length < 6) return mostrarError('clave-error', 'La clave nueva tiene que tener al menos 6 caracteres.');
+  if (nueva !== repite) return mostrarError('clave-error', 'Las dos claves nuevas no coinciden.');
+  $('b-clave').disabled = true;
+  try {
+    const d = await api('cambiarClave', { actual: actualC, nueva });
+    setSesion(d);
+    document.querySelector('nav.menu').classList.remove('oculto');
+    $('b-cuenta').classList.remove('oculto');
+    pintarUsuario();
+    toast('Contraseña actualizada');
+    ir('inicio');
+  } catch (err) {
+    mostrarError('clave-error', err.message);
+  } finally {
+    $('b-clave').disabled = false;
+  }
+});
+
+/* =================== USUARIOS (admin) =================== */
+let USUARIOS = [], editando = null;
+const ETIQ = { admin: 'e-admin', carga: 'e-carga', consulta: 'e-consulta' };
+
+async function cargarUsuarios() {
+  $('lista-usuarios').innerHTML = '<p class="ayuda" style="margin:0">Cargando…</p>';
+  try {
+    const d = await api('listarUsuarios');
+    USUARIOS = d.usuarios.sort((a, b) => (b.activo - a.activo) || a.nombre.localeCompare(b.nombre));
+    $('lista-usuarios').innerHTML = USUARIOS.map(u => `
+      <button class="fila" data-u="${esc(u.usuario)}">
+        <span class="avatar" style="${u.activo ? '' : 'background:#DDD'}">${esc(iniciales(u.nombre))}</span>
+        <span class="info">
+          <span class="nombre" style="display:block">${esc(u.nombre)}${u.usuario === SESION.usuario.usuario ? ' (vos)' : ''}</span>
+          <span class="sub">${esc(u.usuario)}${u.ultimoIngreso ? ' · último ingreso ' + new Date(u.ultimoIngreso).toLocaleDateString('es-AR') : ' · nunca ingresó'}</span>
+        </span>
+        ${u.activo ? `<span class="etiqueta ${ETIQ[u.rol]}">${esc(u.rolNombre)}</span>` : '<span class="etiqueta e-off">Inactivo</span>'}
+        ${u.bloqueado ? '<span class="etiqueta e-carga">Bloqueado</span>' : ''}
+      </button>`).join('');
+    $('lista-usuarios').querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', () => abrirUsuario(b.dataset.u)));
+  } catch (err) {
+    $('lista-usuarios').innerHTML = `<div class="error">${esc(err.message)}</div>`;
+  }
+}
+
+function abrirUsuario(usuario) {
+  editando = usuario ? USUARIOS.find(u => u.usuario === usuario) : null;
+  $('f-usuario').reset(); mostrarError('u-error', '');
+  $('u-titulo').textContent = editando ? editando.nombre : 'Nuevo usuario';
+  $('u-nombre').value = editando ? editando.nombre : '';
+  $('u-usuario').value = editando ? editando.usuario : '';
+  $('u-usuario').readOnly = !!editando;
+  document.querySelector(`[name="u-rol"][value="${editando ? editando.rol : 'carga'}"]`).checked = true;
+  $('u-activo-wrap').classList.toggle('oculto', !editando);
+  $('u-activo').checked = editando ? editando.activo : true;
+  $('b-guardar-usuario').textContent = editando ? 'Guardar cambios' : 'Crear usuario';
+  $('b-reset').classList.toggle('oculto', !editando);
+  ir('usuario');
+}
+$('b-nuevo-usuario').addEventListener('click', () => abrirUsuario(null));
+
+$('f-usuario').addEventListener('submit', async e => {
+  e.preventDefault();
+  const datos = {
+    nombre: $('u-nombre').value.trim(),
+    usuario: $('u-usuario').value.trim().toLowerCase(),
+    rol: document.querySelector('[name="u-rol"]:checked').value
+  };
+  if (!datos.nombre) return mostrarError('u-error', 'Falta el nombre.');
+  if (!/^[a-z0-9._-]{3,30}$/.test(datos.usuario)) return mostrarError('u-error', 'El usuario debe tener entre 3 y 30 letras o números, sin espacios.');
+  $('b-guardar-usuario').disabled = true;
+  try {
+    if (editando) {
+      await api('editarUsuario', { usuario: editando.usuario, datos: { nombre: datos.nombre, rol: datos.rol, activo: $('u-activo').checked } });
+      toast('Cambios guardados');
+      ir('usuarios');
+    } else {
+      const d = await api('crearUsuario', { datos });
+      mostrarTemporal(d.usuario, d.claveTemporal, true);
+    }
+  } catch (err) {
+    mostrarError('u-error', err.message);
+  } finally {
+    $('b-guardar-usuario').disabled = false;
+  }
+});
+
+$('b-reset').addEventListener('click', async () => {
+  if (!confirm(`¿Reiniciar la contraseña de ${editando.nombre}? Se le va a cerrar la sesión en todos sus dispositivos.`)) return;
+  cargando(true);
+  try {
+    const d = await api('resetearClave', { usuario: editando.usuario });
+    mostrarTemporal(editando, d.claveTemporal, false);
+  } catch (err) {
+    mostrarError('u-error', err.message);
+  } finally { cargando(false); }
+});
+
+function mostrarTemporal(u, clave, nuevo) {
+  $('t-texto').innerHTML = `${nuevo ? 'Usuario creado' : 'Contraseña reiniciada'} para <b>${esc(u.nombre)}</b>.<br>Usuario: <b>${esc(u.usuario)}</b>`;
+  $('t-clave').textContent = clave;
+  const msg = `Hola ${String(u.nombre).split(' ')[0]}! Tus datos para entrar a Libreta Ganadera:\n\n${location.origin + location.pathname}\nUsuario: ${u.usuario}\nContraseña temporal: ${clave}\n\nAl entrar te va a pedir que elijas una contraseña nueva.`;
+  $('t-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  $('t-copiar').onclick = () => navigator.clipboard?.writeText(msg).then(() => toast('Copiado'), () => toast('No se pudo copiar'));
+  $('d-temporal').showModal();
+}
+$('t-cerrar').addEventListener('click', () => { $('d-temporal').close(); ir('usuarios'); });
+
+/* =================== REGISTRO (admin) =================== */
+async function cargarRegistro() {
+  $('lista-registro').innerHTML = '<p class="ayuda" style="margin:0">Cargando…</p>';
+  try {
+    const d = await api('verRegistro');
+    $('lista-registro').innerHTML = d.registro.length ? d.registro.map(r => `
+      <div class="reg"><b>${esc(r.usuario)}</b> · ${esc(r.accion)} <span class="ayuda">${esc(r.detalle)}</span>
+      <div class="ayuda">${new Date(r.fecha).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' })}</div></div>`).join('')
+      : '<p class="ayuda" style="margin:0">Sin actividad todavía.</p>';
+  } catch (err) {
+    $('lista-registro').innerHTML = `<div class="error">${esc(err.message)}</div>`;
+  }
+}
+
+/* =================== INICIO =================== */
+document.querySelectorAll('[data-establecimiento]').forEach(el => el.textContent = CONFIG.ESTABLECIMIENTO);
+
+(function iniciar() {
+  if (CONFIG.API_URL.startsWith('PEGAR')) {
+    $('v-login').classList.remove('oculto');
+    mostrarError('login-error', 'Falta configurar la dirección del servidor (CONFIG.API_URL).');
+    $('b-login').disabled = true;
+    return;
+  }
+  if (SESION && SESION.expira > Date.now()) {
+    entrarApp();
+    // Revalida en segundo plano (si cambió el rol o lo desactivaron, se entera)
+    api('sesion').then(d => { setSesion(d); pintarUsuario(); }).catch(() => {});
+  } else {
+    if (SESION) guardar('lg_sesion', null);
+    SESION = null;
+    $('v-login').classList.remove('oculto');
+  }
+})();
+</script>
+</body>
+</html>
