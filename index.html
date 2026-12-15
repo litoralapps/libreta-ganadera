@@ -6,7 +6,12 @@
 <meta name="theme-color" content="#1F3D2B">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Libreta">
 <title>Libreta Ganadera</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,37 +23,43 @@
   --radio:12px; --nav-h:68px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{font-family:Inter,system-ui,sans-serif;background:var(--fondo);color:var(--texto);font-size:17px;-webkit-text-size-adjust:100%}
+html,body{margin:0;min-height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--fondo);color:var(--texto);font-size:17px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 .oculto{display:none!important}
 .sr{position:absolute;left:-9999px}
 
 /* ---------- Formularios ---------- */
-.campo{display:flex;flex-direction:column;gap:6px}
-.campo label{font-size:15px;font-weight:600}
-.input{height:54px;border:1.5px solid var(--borde);border-radius:var(--radio);padding:0 16px;font-size:18px;font-weight:500;background:var(--blanco);width:100%}
-.input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--trigo);outline-offset:1px}
+.campo{display:flex;flex-direction:column;gap:6px;min-width:0}
+.campo label,.campo .lbl{font-size:15px;font-weight:600}
+.input{height:54px;border:1.5px solid var(--borde);border-radius:var(--radio);padding:0 16px;font-size:18px;font-weight:500;background:var(--blanco);width:100%;min-width:0}
+textarea.input{height:auto;min-height:84px;padding:12px 16px;resize:vertical}
+.input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--trigo);outline-offset:1px}
+.input[readonly]{background:var(--fondo);color:var(--gris)}
+input[type="date"].input{font-size:16px;padding:0 10px}
+.input.grande{font-family:Archivo,sans-serif;font-weight:800;font-size:26px;color:var(--verde)}
 select.input{appearance:none;background:var(--blanco) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235C635D' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
 .clave-wrap{position:relative}
 .clave-wrap .input{padding-right:56px}
 .ojo{position:absolute;right:5px;top:5px;width:44px;height:44px;border:0;background:none;color:var(--gris);display:flex;align-items:center;justify-content:center}
 .check{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--gris2);min-height:44px}
 .check input{width:22px;height:22px;accent-color:var(--verde)}
-.btn{height:56px;border:0;border-radius:var(--radio);background:var(--verde);color:#fff;font-size:18px;font-weight:700;width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn{height:56px;border:0;border-radius:var(--radio);background:var(--verde);color:#fff;font-size:18px;font-weight:700;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
 .btn:disabled{opacity:.55;cursor:default}
 .btn.trigo{background:var(--trigo);color:var(--texto)}
 .btn.borde{background:var(--blanco);color:var(--verde);border:1.5px solid var(--verde)}
 .btn.chico{height:46px;font-size:16px;width:auto;padding:0 18px}
 .btn.peligro{background:var(--blanco);color:var(--rojo);border:1.5px solid var(--rojo)}
+.btn.link{background:none;color:var(--verde);height:auto;padding:8px 0;width:auto;text-decoration:underline;font-size:15px}
 .error{background:#F6E3E1;color:#7A2A22;border-radius:10px;padding:12px 14px;font-size:15px;font-weight:500}
 .aviso{background:#F4EAD6;color:#5E4210;border-radius:10px;padding:12px 14px;font-size:15px}
 .ayuda{font-size:14px;color:var(--gris)}
+.fila-campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 
 /* ---------- Login ---------- */
-#v-login{min-height:100%;display:flex;flex-direction:column}
+#v-login{min-height:100vh;display:flex;flex-direction:column}
 .hero{position:relative;background:var(--verde);overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 28px 34px}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
 .hero-txt{position:relative}
@@ -67,27 +78,96 @@ select.input{appearance:none;background:var(--blanco) url("data:image/svg+xml,%3
 }
 
 /* ---------- App ---------- */
-#v-app{min-height:100%;display:flex;flex-direction:column;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
-.barra{background:var(--verde);color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:10}
-.barra .titulo{display:flex;align-items:center;gap:8px}
-.barra h1{font-size:22px;font-weight:800}
-.btn-volver{width:44px;height:44px;margin-left:-10px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center}
-.chip-usuario{display:flex;align-items:center;gap:8px;border:1px solid #ffffff40;background:none;color:#fff;border-radius:99px;padding:6px 12px 6px 6px;font-size:14px;font-weight:600;min-height:44px}
-.avatar{width:32px;height:32px;border-radius:50%;background:var(--trigo);color:var(--texto);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+#v-app{min-height:100vh;display:flex;flex-direction:column;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
+.barra{background:var(--verde);color:#fff;padding:12px 16px 12px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:10;min-height:68px}
+.barra .titulo{display:flex;align-items:center;gap:6px;min-width:0}
+.barra h1{font-size:21px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra .der{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.btn-volver{width:44px;height:44px;margin-left:-10px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chip-usuario{display:flex;align-items:center;gap:8px;border:1px solid #ffffff40;background:none;color:#fff;border-radius:99px;padding:5px 12px 5px 5px;font-size:14px;font-weight:600;min-height:44px}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--trigo);color:var(--texto);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0}
+.sync{display:flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:6px 11px;font-size:13px;font-weight:700;min-height:36px;white-space:nowrap}
+.sync.ok{background:#ffffff1f;color:#DDE8DF}
+.sync.pend{background:var(--trigo);color:var(--texto)}
+.sync.off{background:#F4EAD6;color:#5E4210}
 .contenido{padding:18px 20px 28px;width:100%;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .card{background:var(--blanco);border:1px solid var(--borde2);border-radius:16px;padding:16px}
 .card h2{font-size:18px;color:var(--verde);margin-bottom:10px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .accion{height:84px;border:1.5px solid var(--borde);border-radius:14px;background:var(--blanco);color:var(--verde);font-size:16px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .accion.fuerte{background:var(--trigo);border-color:var(--trigo);color:var(--texto)}
-.accion:disabled{opacity:.5}
 .saludo{font-size:15px;color:var(--gris)}
 .saludo b{display:block;font-family:Archivo,sans-serif;font-size:28px;color:var(--verde)}
+.buscador{position:relative}
+.buscador svg{position:absolute;left:16px;top:17px;pointer-events:none}
+.buscador .input{height:58px;padding-left:50px;font-size:19px;font-weight:600;border-color:var(--borde)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap}
+.filtros button{border:1.5px solid var(--borde);background:var(--blanco);border-radius:99px;padding:0 16px;height:40px;font-size:15px;font-weight:600;color:var(--gris2)}
+.filtros button.activo{background:var(--verde);border-color:var(--verde);color:#fff}
+.encabezado{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.encabezado h2{font-size:18px;color:var(--verde)}
+
+/* lista de vacas */
+.lista-vacas{background:var(--blanco);border:1px solid var(--borde2);border-radius:16px;overflow:hidden}
+.vaca-fila{display:flex;align-items:center;gap:14px;padding:12px 16px;border:0;border-bottom:1px solid #EFEAE0;width:100%;background:none;text-align:left}
+.vaca-fila:last-child{border-bottom:0}
+.vaca-fila .num{width:64px;flex-shrink:0;font-family:Archivo,sans-serif;font-weight:800;font-size:22px;color:var(--verde)}
+.vaca-fila .info{flex:1;min-width:0}
+.vaca-fila .sub{font-size:14px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vaca-fila .ult{font-size:15px;font-weight:600}
+.vacio{color:var(--gris);text-align:center;padding:28px 12px;font-size:15px}
+.pend-tag{font-size:11px;font-weight:700;background:#F4EAD6;color:#5E4210;border-radius:99px;padding:3px 8px;white-space:nowrap}
+
+/* ficha */
+.ficha-cab{background:var(--verde);color:#fff;border-radius:16px;padding:16px 18px 18px}
+.ficha-cab .lbl{font-size:14px;color:#C9D6CC}
+.ficha-cab .n{font-family:Archivo,sans-serif;font-weight:800;font-size:52px;line-height:1}
+.ficha-cab .res{font-size:15px;color:var(--trigo-claro);font-weight:600}
+.estado-tag{border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;background:var(--ok);color:#fff}
+.estado-tag.baja{background:#ffffff30}
+.datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.datos .k{font-size:13px;color:var(--gris)}
+.datos .v{font-size:16px;font-weight:700;overflow-wrap:anywhere}
+.datos .ancho{grid-column:1/-1}
+.anios{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.anio{flex:1 0 74px;border-radius:10px;padding:8px 6px;text-align:center}
+.anio b{display:block;font-size:13px}
+.anio span{font-size:12px;font-weight:600}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:flex;gap:14px}
+.timeline .eje{display:flex;flex-direction:column;align-items:center}
+.timeline .punto{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.timeline .linea{flex:1;width:2px;background:var(--borde2);margin:4px 0}
+.timeline li:last-child .linea{background:transparent}
+.timeline .cuerpo{flex:1;padding-bottom:16px;min-width:0}
+.timeline .fecha{font-size:13px;color:var(--gris)}
+.timeline .tipo{font-size:16px;font-weight:700}
+.timeline .det{font-size:14px;color:var(--gris2);overflow-wrap:anywhere}
+.timeline .quien{font-size:12px;color:var(--gris)}
+.timeline .editar{border:0;background:none;color:var(--verde);font-size:14px;font-weight:600;text-decoration:underline;padding:10px 0 10px 10px;align-self:flex-start}
+@media (min-width:900px){
+  .ficha-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start}
+  .ficha-grid>div{display:flex;flex-direction:column;gap:14px}
+}
+@media (max-width:899px){ .ficha-grid,.ficha-grid>div{display:flex;flex-direction:column;gap:14px} }
+
+/* evento */
+.tipos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tipos button{height:54px;border-radius:12px;border:1.5px solid var(--borde);background:var(--blanco);font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px;padding:0 14px;text-align:left}
+.tipos button .p{width:12px;height:12px;border-radius:50%;flex-shrink:0;background:var(--c)}
+.tipos button.sel{background:var(--c);border-color:var(--c);color:#fff}
+.tipos button.sel .p{background:#fff}
+.opciones{display:flex;gap:8px;flex-wrap:wrap}
+.opciones button{height:48px;border-radius:12px;border:1.5px solid var(--borde);background:var(--blanco);font-size:16px;font-weight:600;padding:0 18px}
+.opciones button.sel{background:var(--verde);border-color:var(--verde);color:#fff}
+.pista{font-size:15px;border-radius:10px;padding:10px 12px;background:var(--fondo)}
+.pista.ok{background:var(--verde-claro);color:#1B4D2A}
+.pista.mal{background:#F6E3E1;color:#7A2A22}
+@media (min-width:900px){ .tipos{grid-template-columns:repeat(3,minmax(0,1fr))} .form-ancho{max-width:760px} }
 
 nav.menu{position:fixed;left:0;right:0;bottom:0;background:var(--blanco);border-top:1px solid var(--borde2);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:10}
 nav.menu button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px 12px;font-size:13px;font-weight:500;color:var(--gris);min-height:var(--nav-h)}
 nav.menu button.activo{color:var(--verde);font-weight:700}
-nav.menu button.activo svg{stroke:var(--verde)}
 nav.menu .logo-nav{display:none}
 
 @media (min-width:900px){
@@ -98,6 +178,8 @@ nav.menu .logo-nav{display:none}
   nav.menu button.activo{background:var(--verde-claro)}
   .contenido{padding:28px 32px}
   .grid2.amplio{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lista-vacas.columnas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lista-vacas.columnas .vaca-fila{border-right:1px solid #EFEAE0}
 }
 
 /* ---------- Usuarios ---------- */
@@ -126,7 +208,7 @@ nav.menu .logo-nav{display:none}
 #toast.ver{opacity:1;transform:translateX(-50%)}
 #cargando{position:fixed;inset:0;background:#F5F1E8CC;display:none;align-items:center;justify-content:center;z-index:60}
 #cargando.ver{display:flex}
-.spinner{width:44px;height:44px;border:4px solid var(--borde);border-top-color:var(--verde);border-radius:50%;animation:gira 0.8s linear infinite}
+.spinner{width:44px;height:44px;border:4px solid var(--borde);border-top-color:var(--verde);border-radius:50%;animation:gira .8s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
 dialog{border:0;border-radius:18px;padding:0;width:min(440px,92vw);box-shadow:0 20px 60px #0004}
 dialog::backdrop{background:#0006}
@@ -186,35 +268,118 @@ dialog::backdrop{background:#0006}
       </button>
       <h1 id="titulo-pantalla">Inicio</h1>
     </div>
-    <button class="chip-usuario" id="b-cuenta" aria-label="Mi cuenta">
-      <span class="avatar" id="avatar"></span><span id="chip-nombre"></span>
-    </button>
+    <div class="der">
+      <button class="sync ok" id="b-sync" aria-live="polite"></button>
+      <button class="chip-usuario" id="b-cuenta" aria-label="Mi cuenta">
+        <span class="avatar" id="avatar"></span><span id="chip-nombre"></span>
+      </button>
+    </div>
   </header>
 
   <main>
-    <!-- Inicio -->
+    <!-- ===== Inicio ===== -->
     <section class="contenido pantalla" id="p-inicio">
       <div class="saludo"><span id="saludo-hora">Buen día,</span><b id="saludo-nombre"></b></div>
-      <div id="aviso-debe" class="aviso oculto"></div>
-      <div class="grid2 amplio">
-        <button class="accion fuerte" data-permiso="cargar" disabled>
+      <div id="card-errores" class="error oculto"></div>
+      <div class="buscador">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5C635D" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <label for="q" class="sr">Buscar vaca</label>
+        <input id="q" class="input" type="search" placeholder="N° de vaca, caravana, toro…" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="grid2 amplio" data-permiso="cargar">
+        <button class="accion fuerte" id="b-nuevo-evento">
           <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Cargar evento
         </button>
-        <button class="accion" data-permiso="cargar" disabled>
+        <button class="accion" id="b-nueva-vaca">
           <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>Nueva vaca
         </button>
       </div>
-      <div class="card">
+      <div class="encabezado">
         <h2>Rodeo</h2>
-        <p class="ayuda" style="margin:0">Las vacas, fichas y eventos se agregan en la parte 2.</p>
+        <span class="ayuda" id="rodeo-cuenta"></span>
       </div>
+      <div class="filtros" role="group" aria-label="Filtrar vacas">
+        <button data-filtro="activas" class="activo">Activas</button>
+        <button data-filtro="todas">Todas</button>
+        <button data-filtro="bajas">Vendidas / muertas</button>
+      </div>
+      <div class="lista-vacas columnas" id="lista-vacas"></div>
     </section>
 
-    <section class="contenido pantalla oculto" id="p-evento"><div class="card"><h2>Cargar evento</h2><p class="ayuda" style="margin:0">Disponible en la parte 2.</p></div></section>
+    <!-- ===== Ficha ===== -->
+    <section class="contenido pantalla oculto" id="p-ficha"></section>
+
+    <!-- ===== Vaca (alta / edición) ===== -->
+    <section class="contenido pantalla oculto" id="p-vaca">
+      <form class="card form-ancho" id="f-vaca" novalidate style="display:flex;flex-direction:column;gap:16px">
+        <div id="v-error" class="error oculto" role="alert"></div>
+        <div class="campo">
+          <label for="v-numero">N° de vaca *</label>
+          <input id="v-numero" class="input grande" maxlength="12" autocomplete="off" inputmode="numeric" enterkeyhint="next">
+          <span class="ayuda" id="v-numero-ayuda">El número con el que la identificás en el campo.</span>
+        </div>
+        <div class="fila-campos">
+          <div class="campo"><label for="v-caravana">N° de caravana</label><input id="v-caravana" class="input" maxlength="30" autocomplete="off"></div>
+          <div class="campo"><label for="v-senasa">N° de SENASA</label><input id="v-senasa" class="input" maxlength="30" autocomplete="off"></div>
+        </div>
+        <div class="campo"><label for="v-padre">Hija del toro</label><input id="v-padre" class="input" maxlength="60" placeholder="Nombre o número del toro" autocomplete="off"></div>
+        <div class="campo"><label for="v-origen">Origen</label><input id="v-origen" class="input" maxlength="80" placeholder="Ej: nacida en el campo / comprada a Pérez" autocomplete="off"></div>
+        <div class="fila-campos">
+          <div class="campo"><label for="v-nacimiento">Nacimiento (aprox.)</label><input id="v-nacimiento" class="input" type="date"></div>
+          <div class="campo oculto" id="v-estado-wrap"><label for="v-estado">Estado</label>
+            <select id="v-estado" class="input"><option>Activa</option><option>Vendida</option><option>Muerta</option></select>
+          </div>
+        </div>
+        <div class="campo"><label for="v-observaciones">Características / observaciones</label><textarea id="v-observaciones" class="input" maxlength="400" placeholder="Pelaje, señas, temperamento…"></textarea></div>
+        <button class="btn" type="submit" id="b-guardar-vaca">Guardar vaca</button>
+      </form>
+    </section>
+
+    <!-- ===== Evento (alta / edición) ===== -->
+    <section class="contenido pantalla oculto" id="p-evento">
+      <form class="card form-ancho" id="f-evento" novalidate style="display:flex;flex-direction:column;gap:16px">
+        <div id="e-error" class="error oculto" role="alert"></div>
+        <div class="fila-campos">
+          <div class="campo">
+            <label for="e-numero">Vaca N°</label>
+            <input id="e-numero" class="input grande" maxlength="12" autocomplete="off" inputmode="numeric" list="dl-vacas">
+          </div>
+          <div class="campo">
+            <label for="e-fecha">Fecha</label>
+            <input id="e-fecha" class="input" type="date">
+          </div>
+        </div>
+        <div id="e-pista" class="pista oculto"></div>
+        <div class="campo">
+          <span class="lbl" id="lbl-tipos">¿Qué pasó?</span>
+          <div class="tipos" id="e-tipos" role="group" aria-labelledby="lbl-tipos"></div>
+        </div>
+        <div class="campo oculto" id="e-toro-wrap">
+          <label for="e-toro">Toro o semen usado</label>
+          <input id="e-toro" class="input" maxlength="60" autocomplete="off" list="dl-toros">
+        </div>
+        <div class="campo oculto" id="e-cria-wrap">
+          <span class="lbl" id="lbl-cria">Cría</span>
+          <div class="opciones" id="e-cria" role="group" aria-labelledby="lbl-cria">
+            <button type="button" data-v="Macho">Macho</button>
+            <button type="button" data-v="Hembra">Hembra</button>
+            <button type="button" data-v="Mellizos">Mellizos</button>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="e-detalle">Detalle <span style="font-weight:400;color:var(--gris)">(opcional)</span></label>
+          <textarea id="e-detalle" class="input" maxlength="300" placeholder="Ej: tacto 60 días, vacuna aftosa, causa…"></textarea>
+        </div>
+        <button class="btn" type="submit" id="b-guardar-evento">Guardar</button>
+        <button class="btn peligro oculto" type="button" id="b-borrar-evento">Borrar este evento</button>
+        <p class="ayuda" id="e-ayuda-seguir" style="margin:0">Después de guardar, la fecha y el tipo quedan puestos para cargar la próxima vaca.</p>
+      </form>
+    </section>
+
     <section class="contenido pantalla oculto" id="p-estadisticas"><div class="card"><h2>Estadísticas</h2><p class="ayuda" style="margin:0">Disponible en la parte 3.</p></div></section>
     <section class="contenido pantalla oculto" id="p-reportes"><div class="card"><h2>Reportes</h2><p class="ayuda" style="margin:0">Disponible en la parte 4.</p></div></section>
 
-    <!-- Cuenta -->
+    <!-- ===== Cuenta ===== -->
     <section class="contenido pantalla oculto" id="p-cuenta">
       <div class="card">
         <div style="display:flex;align-items:center;gap:14px">
@@ -225,15 +390,16 @@ dialog::backdrop{background:#0006}
           </div>
         </div>
       </div>
+      <div class="card ayuda" id="cuenta-sync"></div>
       <button class="btn borde" id="b-ir-clave">Cambiar mi contraseña</button>
-      <div data-permiso="usuarios" class="oculto" style="display:flex;flex-direction:column;gap:14px">
+      <div data-permiso="usuarios" style="display:flex;flex-direction:column;gap:14px">
         <button class="btn borde" id="b-ir-usuarios">Usuarios y permisos</button>
         <button class="btn borde" id="b-ir-registro">Actividad reciente</button>
       </div>
       <button class="btn peligro" id="b-salir">Cerrar sesión</button>
     </section>
 
-    <!-- Cambiar clave -->
+    <!-- ===== Cambiar clave ===== -->
     <section class="contenido pantalla oculto" id="p-clave">
       <form class="card" id="f-clave" novalidate style="display:flex;flex-direction:column;gap:16px;max-width:520px">
         <h2 style="margin:0">Cambiar contraseña</h2>
@@ -257,13 +423,12 @@ dialog::backdrop{background:#0006}
       </form>
     </section>
 
-    <!-- Usuarios -->
+    <!-- ===== Usuarios ===== -->
     <section class="contenido pantalla oculto" id="p-usuarios">
       <button class="btn trigo" id="b-nuevo-usuario">+ Nuevo usuario</button>
       <div class="card lista" id="lista-usuarios"></div>
     </section>
 
-    <!-- Usuario: alta / edición -->
     <section class="contenido pantalla oculto" id="p-usuario">
       <form class="card" id="f-usuario" novalidate style="display:flex;flex-direction:column;gap:16px;max-width:620px">
         <h2 style="margin:0" id="u-titulo">Nuevo usuario</h2>
@@ -291,7 +456,6 @@ dialog::backdrop{background:#0006}
       </form>
     </section>
 
-    <!-- Registro -->
     <section class="contenido pantalla oculto" id="p-registro">
       <div class="card" id="lista-registro"></div>
     </section>
@@ -306,14 +470,16 @@ dialog::backdrop{background:#0006}
   </nav>
 </div>
 
-<!-- Modal: clave temporal -->
+<datalist id="dl-vacas"></datalist>
+<datalist id="dl-toros"></datalist>
+
 <dialog id="d-temporal">
   <div class="modal">
     <h2>Contraseña temporal</h2>
     <p style="margin:0" id="t-texto"></p>
     <div class="clave-temp" id="t-clave"></div>
     <p class="ayuda" style="margin:0">Pasásela por un medio privado. Al entrar, la app le va a pedir que elija una propia. Esta clave no se vuelve a mostrar.</p>
-    <a class="btn" id="t-whatsapp" target="_blank" rel="noopener" style="text-decoration:none;background:#1E8E4E">Enviar por WhatsApp</a>
+    <a class="btn" id="t-whatsapp" target="_blank" rel="noopener" style="background:#1E8E4E">Enviar por WhatsApp</a>
     <button class="btn borde" id="t-copiar" type="button">Copiar</button>
     <button class="btn borde" id="t-cerrar" type="button">Listo</button>
   </div>
@@ -326,23 +492,39 @@ dialog::backdrop{background:#0006}
 'use strict';
 /* =================== CONFIGURACIÓN =================== */
 const CONFIG = {
-  API_URL: 'https://script.google.com/macros/s/AKfycbzcqpSVlILGs8oT37_gUwKIasZlu8w_xtR-4QPWKLkOrDG0ooZUS5psKybqDTSnyypn/exec',
+  API_URL: 'https://script.google.com/macros/s/AKfycbxTnC52Jh8ESUejUbjF4OYOsF1PyQZ8rLjPZlslFbH5wj8oSrnx8_X1_D7Ta-YIp5ybeg/exec',
   ESTABLECIMIENTO: 'Establecimiento [NOMBRE]'
 };
+
+const COLORES = {
+  'Inseminación':'#2C5A8A', 'Servicio natural':'#3F6E9E', 'Preñada':'#2E7D46', 'Vacía':'#9A6A12',
+  'Parto':'#1F7A5E', 'Aborto':'#B3362B', 'Muerte de ternero':'#7A2A22', 'Sanidad':'#5B4A8A',
+  'Venta':'#5C635D', 'Muerte':'#333333', 'Otro':'#7A5A2B'
+};
+const FONDOS = { 'Preñada':'#E3EEE5', 'Parto':'#E0EFEA', 'Vacía':'#F4EAD6', 'Aborto':'#F6E3E1', 'Muerte de ternero':'#F6E3E1', 'Inseminación':'#E4EAF2', 'Servicio natural':'#E4EAF2' };
+// Lo que define cómo le fue a la vaca en el año (de más a menos importante)
+const RESULTADO_ANIO = [['Muerte de ternero','Perdió ternero'],['Aborto','Abortó'],['Parto','Parió'],['Preñada','Preñada'],['Vacía','Vacía'],['Inseminación','Inseminada'],['Servicio natural','Servida']];
 
 /* =================== UTILIDADES =================== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iniciales = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase();
-const guardar = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const guardar = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { console.warn('No se pudo guardar', k, e); } };
 const leer = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const hoyISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const fFecha = f => f ? f.slice(8, 10) + '/' + f.slice(5, 7) + '/' + f.slice(0, 4) : '';
+const fCorta = f => f ? f.slice(8, 10) + '/' + f.slice(5, 7) : '';
+const mismoDia = (iso, d = new Date()) => { if (!iso) return false; const a = new Date(iso); return a.getFullYear() === d.getFullYear() && a.getMonth() === d.getMonth() && a.getDate() === d.getDate(); };
+const normNum = n => String(n || '').trim().toUpperCase();
+const ordenNum = (a, b) => (parseInt(a, 10) || 0) - (parseInt(b, 10) || 0) || String(a).localeCompare(String(b));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10));
 
 function toast(msg) {
   const t = $('toast'); t.textContent = msg; t.classList.add('ver');
   clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('ver'), 2800);
 }
 function cargando(on) { $('cargando').classList.toggle('ver', !!on); }
-function mostrarError(id, msg) { const e = $(id); e.textContent = msg || ''; e.classList.toggle('oculto', !msg); }
+function mostrarError(id, msg) { const e = $(id); e.textContent = msg || ''; e.classList.toggle('oculto', !msg); if (msg) e.scrollIntoView({ block: 'nearest' }); }
 
 const OJO = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const OJO_NO = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.7 9.7 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.9M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
@@ -373,15 +555,119 @@ async function api(accion, datos = {}) {
   }
   const d = await r.json().catch(() => ({ ok: false, error: 'Respuesta inválida del servidor' }));
   if (!d.ok) {
-    if (d.codigo === 'SESION') { cerrarSesion(true); }
+    if (d.codigo === 'SESION') cerrarSesion(true);
     throw { codigo: d.codigo, message: d.error };
   }
   return d;
 }
 
-/* =================== SESIÓN =================== */
-function puede(permiso) { return !!(SESION && SESION.usuario.permisos.includes(permiso)); }
+/* =================== DATOS LOCALES Y COLA SIN SEÑAL =================== */
+// DATOS: última copia que mandó el servidor. COLA: cambios hechos en este celular que todavía no se enviaron.
+let DATOS = leer('lg_datos') || { vacas: [], eventos: [], tipos: Object.keys(COLORES), servidor: 0 };
+let COLA = leer('lg_cola') || [];
+let ERRORES = leer('lg_errores') || [];
+let VISTA = { vacas: [], eventos: [], porNumero: new Map(), eventosDe: new Map() };
+let sincronizando = false;
 
+function colaPropia() { return SESION ? COLA.filter(o => o.usuario === SESION.usuario.usuario) : []; }
+
+function recalcular() {
+  const vacas = DATOS.vacas.map(v => ({ ...v }));
+  let eventos = DATOS.eventos.map(e => ({ ...e }));
+  const yo = SESION ? SESION.usuario.usuario : '';
+  colaPropia().forEach(op => {
+    const d = op.datos;
+    if (op.tipo === 'vaca.crear') {
+      if (!vacas.some(v => v.numero === d.numero)) vacas.push({ ...d, estado: 'Activa', creadoPor: yo, creado: op.cuando, pendiente: true });
+    } else if (op.tipo === 'vaca.editar') {
+      const v = vacas.find(x => x.numero === d.numero);
+      if (v) Object.assign(v, d, { pendiente: true });
+    } else if (op.tipo === 'evento.crear') {
+      if (!eventos.some(e => e.id === d.id)) eventos.push({ ...d, cargadoPor: yo, cargado: op.cuando, pendiente: true });
+      if (d.tipo === 'Venta' || d.tipo === 'Muerte') { const v = vacas.find(x => x.numero === d.numero); if (v) v.estado = d.tipo === 'Venta' ? 'Vendida' : 'Muerta'; }
+    } else if (op.tipo === 'evento.editar') {
+      const e = eventos.find(x => x.id === d.id);
+      if (e) Object.assign(e, d, { pendiente: true });
+    } else if (op.tipo === 'evento.borrar') {
+      eventos = eventos.filter(e => e.id !== d.id);
+    }
+  });
+  const porNumero = new Map(vacas.map(v => [v.numero, v]));
+  const eventosDe = new Map();
+  eventos.sort((a, b) => b.fecha.localeCompare(a.fecha) || String(b.cargado).localeCompare(String(a.cargado)));
+  eventos.forEach(e => { if (!eventosDe.has(e.numero)) eventosDe.set(e.numero, []); eventosDe.get(e.numero).push(e); });
+  vacas.sort((a, b) => ordenNum(a.numero, b.numero));
+  VISTA = { vacas, eventos, porNumero, eventosDe };
+  $('dl-vacas').innerHTML = vacas.filter(v => v.estado === 'Activa').map(v => `<option value="${esc(v.numero)}">`).join('');
+  const toros = [...new Set(eventos.map(e => e.toro).concat(vacas.map(v => v.padre)).filter(Boolean))].slice(0, 50);
+  $('dl-toros').innerHTML = toros.map(t => `<option value="${esc(t)}">`).join('');
+}
+
+function encolar(tipo, datos) {
+  COLA.push({ idOp: uid(), tipo, datos, usuario: SESION.usuario.usuario, cuando: new Date().toISOString() });
+  guardar('lg_cola', COLA);
+  recalcular();
+  pintarSync();
+  sincronizar();
+}
+
+async function sincronizar(manual) {
+  if (sincronizando || !SESION || SESION.usuario.debeCambiar) return;
+  if (!navigator.onLine) { pintarSync(); if (manual) toast('Sin señal. Se envía solo cuando vuelva.'); return; }
+  sincronizando = true; pintarSync();
+  const ops = colaPropia();
+  try {
+    const d = await api('sincronizar', { ops });
+    const enviados = new Set(ops.map(o => o.idOp));
+    d.resultados.filter(r => !r.ok).forEach(r => {
+      const op = ops.find(o => o.idOp === r.idOp);
+      ERRORES.push({ cuando: new Date().toISOString(), error: r.error, que: describirOp(op) });
+    });
+    COLA = COLA.filter(o => !enviados.has(o.idOp));
+    DATOS = { vacas: d.vacas, eventos: d.eventos, tipos: d.tipos, servidor: d.servidor };
+    guardar('lg_cola', COLA); guardar('lg_datos', DATOS); guardar('lg_errores', ERRORES.slice(-30));
+    if (manual || ops.length) toast(ops.length ? `${ops.length - d.resultados.filter(r => !r.ok).length} cambio(s) enviados` : 'Todo al día');
+  } catch (err) {
+    if (!err.sinRed && err.codigo !== 'SESION') toast(err.message || 'No se pudo sincronizar');
+  } finally {
+    sincronizando = false;
+    recalcular(); pintarSync(); refrescarPantalla();
+  }
+}
+
+function describirOp(op) {
+  if (!op) return 'Cambio';
+  const d = op.datos || {};
+  const vaca = d.numero ? 'vaca ' + d.numero : 'evento';
+  return { 'vaca.crear': 'Alta de ' + vaca, 'vaca.editar': 'Edición de ' + vaca, 'evento.crear': (d.tipo || 'Evento') + ' en ' + vaca,
+    'evento.editar': 'Corrección de evento', 'evento.borrar': 'Borrado de evento' }[op.tipo] || 'Cambio';
+}
+
+function pintarSync() {
+  const b = $('b-sync'); if (!b) return;
+  const n = colaPropia().length;
+  let cls = 'ok', txt = 'Al día';
+  if (!navigator.onLine) { cls = 'off'; txt = n ? `Sin señal · ${n} por enviar` : 'Sin señal'; }
+  else if (sincronizando) { cls = 'pend'; txt = 'Enviando…'; }
+  else if (n) { cls = 'pend'; txt = `${n} por enviar`; }
+  b.className = 'sync ' + cls; b.textContent = txt;
+  const ult = DATOS.servidor ? new Date(DATOS.servidor).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' }) : 'nunca';
+  $('cuenta-sync').innerHTML = `Última actualización con el servidor: <b>${esc(ult)}</b>.<br>${n ? `<b>${n}</b> cambio(s) guardados en este celular esperando señal.` : 'No hay cambios pendientes.'}`;
+}
+$('b-sync').addEventListener('click', () => sincronizar(true));
+window.addEventListener('online', () => sincronizar());
+window.addEventListener('offline', pintarSync);
+setInterval(() => { if (colaPropia().length) sincronizar(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizar(); });
+
+/* =================== PERMISOS =================== */
+function puede(permiso) { return !!(SESION && SESION.usuario.permisos.includes(permiso)); }
+function puedeEditar(autor, cuando) {
+  if (puede('editar')) return true;
+  return puede('editarPropioHoy') && autor === SESION.usuario.usuario && mismoDia(cuando);
+}
+
+/* =================== SESIÓN =================== */
 function setSesion(d) {
   SESION = { token: d.token || SESION.token, expira: d.expira || SESION.expira, usuario: d.usuario };
   guardar('lg_sesion', SESION);
@@ -389,10 +675,11 @@ function setSesion(d) {
 
 function cerrarSesion(vencida) {
   SESION = null; guardar('lg_sesion', null);
+  if (!vencida && !COLA.length) { DATOS = { vacas: [], eventos: [], tipos: Object.keys(COLORES), servidor: 0 }; guardar('lg_datos', null); }
   $('v-app').classList.add('oculto');
   $('v-login').classList.remove('oculto');
   $('f-login').reset(); $('l-mantener').checked = true;
-  mostrarError('login-error', vencida ? 'Tu sesión venció. Ingresá de nuevo.' : '');
+  mostrarError('login-error', vencida ? 'Tu sesión venció. Ingresá de nuevo; lo que cargaste sigue guardado en el celular.' : '');
 }
 
 $('f-login').addEventListener('submit', async e => {
@@ -406,7 +693,7 @@ $('f-login').addEventListener('submit', async e => {
     setSesion(d);
     entrarApp();
   } catch (err) {
-    mostrarError('login-error', err.message);
+    mostrarError('login-error', err.sinRed ? 'Para ingresar la primera vez hace falta señal.' : err.message);
     $('l-clave').value = ''; $('l-clave').focus();
   } finally {
     $('b-login').disabled = false; $('b-login').textContent = 'Ingresar';
@@ -417,7 +704,9 @@ function entrarApp() {
   $('v-login').classList.add('oculto');
   $('v-app').classList.remove('oculto');
   pintarUsuario();
-  if (SESION.usuario.debeCambiar) ir('clave'); else ir('inicio');
+  recalcular(); pintarSync();
+  history.replaceState({ p: 'inicio', params: {} }, '');
+  if (SESION.usuario.debeCambiar) ir('clave'); else { ir('inicio', {}, true); sincronizar(); }
 }
 
 function pintarUsuario() {
@@ -431,40 +720,326 @@ function pintarUsuario() {
   $('cuenta-nombre').textContent = u.nombre;
   $('cuenta-usuario').textContent = u.usuario;
   $('cuenta-rol').textContent = u.rolNombre;
-  // Mostrar u ocultar según permisos
-  document.querySelectorAll('[data-permiso]').forEach(el => {
-    const ok = puede(el.dataset.permiso);
-    if (el.tagName === 'BUTTON' && el.classList.contains('accion')) return; // se habilitan en la parte 2
-    el.classList.toggle('oculto', !ok);
-  });
+  document.querySelectorAll('[data-permiso]').forEach(el => el.classList.toggle('oculto', !puede(el.dataset.permiso)));
 }
 
 /* =================== NAVEGACIÓN =================== */
-const TITULOS = { inicio:'Inicio', evento:'Cargar evento', estadisticas:'Estadísticas', reportes:'Reportes',
+const TITULOS = { inicio:'Inicio', ficha:'Ficha', vaca:'Vaca', evento:'Cargar evento', estadisticas:'Estadísticas', reportes:'Reportes',
   cuenta:'Mi cuenta', clave:'Contraseña', usuarios:'Usuarios', usuario:'Usuario', registro:'Actividad' };
-const PADRE = { clave:'cuenta', usuarios:'cuenta', usuario:'usuarios', registro:'cuenta' };
-let actual = 'inicio';
+const RAICES = ['inicio', 'evento', 'estadisticas', 'reportes'];
+let actual = { p: 'inicio', params: {} };
 
-function ir(p) {
-  if (SESION && SESION.usuario.debeCambiar && p !== 'clave') p = 'clave';
-  actual = p;
+function ir(p, params = {}, reemplazar = false) {
+  if (SESION && SESION.usuario.debeCambiar) p = 'clave';
+  const estado = { p, params };
+  if (reemplazar) history.replaceState(estado, ''); else history.pushState(estado, '');
+  mostrar(estado);
+}
+window.addEventListener('popstate', e => { if (SESION && e.state) mostrar(e.state); });
+
+function mostrar(estado) {
+  actual = estado;
+  const { p, params } = estado;
   document.querySelectorAll('.pantalla').forEach(s => s.classList.toggle('oculto', s.id !== 'p-' + p));
-  document.querySelectorAll('nav.menu [data-ir]').forEach(b => b.classList.toggle('activo', b.dataset.ir === p));
+  document.querySelectorAll('nav.menu [data-ir]').forEach(b => b.classList.toggle('activo', b.dataset.ir === p && !params.id && !params.numero));
   $('titulo-pantalla').textContent = TITULOS[p] || '';
-  $('b-volver').classList.toggle('oculto', !(PADRE[p] || p === 'cuenta'));
+  $('b-volver').classList.toggle('oculto', RAICES.includes(p) && !params.numero && !params.id);
+  if (p === 'inicio') pintarInicio();
+  if (p === 'ficha') pintarFicha(params.numero);
+  if (p === 'vaca') prepararVaca(params.numero);
+  if (p === 'evento') prepararEvento(params);
   if (p === 'clave') prepararClave();
   if (p === 'usuarios') cargarUsuarios();
   if (p === 'registro') cargarRegistro();
   window.scrollTo(0, 0);
 }
+function refrescarPantalla() {
+  if (actual.p === 'inicio') pintarInicio();
+  if (actual.p === 'ficha') pintarFicha(actual.params.numero);
+}
+function volver() { if (history.length > 1) history.back(); else ir('inicio', {}, true); }
+
 document.querySelectorAll('nav.menu [data-ir]').forEach(b => b.addEventListener('click', () => ir(b.dataset.ir)));
-$('b-volver').addEventListener('click', () => ir(PADRE[actual] || 'inicio'));
+$('b-volver').addEventListener('click', volver);
 $('b-cuenta').addEventListener('click', () => ir('cuenta'));
 $('b-ir-clave').addEventListener('click', () => ir('clave'));
 $('b-ir-usuarios').addEventListener('click', () => ir('usuarios'));
 $('b-ir-registro').addEventListener('click', () => ir('registro'));
-$('b-salir').addEventListener('click', () => { if (confirm('¿Cerrar sesión en este dispositivo?')) cerrarSesion(); });
+$('b-nuevo-evento').addEventListener('click', () => ir('evento'));
+$('b-nueva-vaca').addEventListener('click', () => ir('vaca'));
+$('b-salir').addEventListener('click', () => {
+  const n = colaPropia().length;
+  if (n && !confirm(`Hay ${n} cambio(s) que todavía no se enviaron. Si cerrás sesión quedan guardados en este celular y se envían cuando vuelvas a entrar con tu usuario. ¿Cerrar sesión igual?`)) return;
+  if (!n && !confirm('¿Cerrar sesión en este dispositivo?')) return;
+  cerrarSesion();
+});
 $('b-salir-clave').addEventListener('click', () => cerrarSesion());
+
+/* =================== INICIO / BUSCAR =================== */
+let filtro = 'activas';
+document.querySelectorAll('[data-filtro]').forEach(b => b.addEventListener('click', () => {
+  filtro = b.dataset.filtro;
+  document.querySelectorAll('[data-filtro]').forEach(x => x.classList.toggle('activo', x === b));
+  pintarInicio();
+}));
+$('q').addEventListener('input', () => pintarInicio());
+$('q').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const n = normNum($('q').value);
+  if (VISTA.porNumero.has(n)) { $('q').blur(); ir('ficha', { numero: n }); }
+});
+
+function ultimoEvento(numero) { return (VISTA.eventosDe.get(numero) || [])[0]; }
+
+function pintarInicio() {
+  const q = $('q').value.trim().toLowerCase();
+  let lista = VISTA.vacas;
+  if (q) {
+    lista = lista.filter(v => v.numero.toLowerCase().startsWith(q) ||
+      [v.caravana, v.senasa, v.padre, v.origen].some(x => String(x || '').toLowerCase().includes(q)));
+  } else if (filtro === 'activas') lista = lista.filter(v => v.estado === 'Activa');
+  else if (filtro === 'bajas') lista = lista.filter(v => v.estado !== 'Activa');
+
+  const activas = VISTA.vacas.filter(v => v.estado === 'Activa').length;
+  $('rodeo-cuenta').textContent = `${activas} activa${activas === 1 ? '' : 's'}`;
+  document.querySelector('.filtros').classList.toggle('oculto', !!q);
+
+  if (!VISTA.vacas.length) {
+    $('lista-vacas').classList.remove('columnas');
+    $('lista-vacas').innerHTML = `<div class="vacio">${DATOS.servidor ? 'Todavía no hay vacas cargadas.' : 'Cargando el rodeo… Si no hay señal, se muestra cuando vuelva.'}${puede('cargar') && DATOS.servidor ? '<br><br><button class="btn trigo chico" onclick="ir(\'vaca\')">Cargar la primera vaca</button>' : ''}</div>`;
+    return;
+  }
+  $('lista-vacas').classList.toggle('columnas', lista.length > 8);
+  const nuevoNum = q && /^[a-z0-9-]{1,12}$/i.test(q) && !VISTA.porNumero.has(normNum(q)) && puede('cargar');
+  $('lista-vacas').innerHTML = lista.length ? lista.slice(0, 400).map(v => {
+    const e = ultimoEvento(v.numero);
+    const sub = [v.caravana && 'Car. ' + v.caravana, v.padre && 'Hija de ' + v.padre].filter(Boolean).join(' · ') || v.origen || '';
+    return `<button class="vaca-fila" data-n="${esc(v.numero)}">
+      <span class="num">${esc(v.numero)}</span>
+      <span class="info">
+        <span class="sub" style="display:block">${esc(sub) || '&nbsp;'}</span>
+        <span class="ult" style="display:block;color:${e ? COLORES[e.tipo] : 'var(--gris)'}">${v.estado !== 'Activa' ? esc(v.estado) : e ? esc(e.tipo) + ' · ' + fCorta(e.fecha) : 'Sin eventos'}</span>
+      </span>
+      ${v.pendiente || (e && e.pendiente) ? '<span class="pend-tag">Por enviar</span>' : ''}
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA19B" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>`;
+  }).join('') : `<div class="vacio">No se encontró ninguna vaca.${nuevoNum ? `<br><br><button class="btn trigo chico" id="b-alta-busqueda">Dar de alta la vaca ${esc(normNum(q))}</button>` : ''}</div>`;
+  $('lista-vacas').querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => ir('ficha', { numero: b.dataset.n })));
+  const alta = $('b-alta-busqueda'); if (alta) alta.addEventListener('click', () => ir('vaca', { nuevoNumero: normNum(q) }));
+
+  // errores de sincronización
+  const ce = $('card-errores');
+  ce.classList.toggle('oculto', !ERRORES.length);
+  if (ERRORES.length) {
+    ce.innerHTML = `<b>${ERRORES.length} cambio(s) no se pudieron guardar:</b><ul style="margin:6px 0 8px;padding-left:20px">${ERRORES.slice(-5).map(x => `<li>${esc(x.que)}: ${esc(x.error)}</li>`).join('')}</ul><button class="btn chico peligro" id="b-ok-errores">Entendido</button>`;
+    $('b-ok-errores').onclick = () => { ERRORES = []; guardar('lg_errores', []); pintarInicio(); };
+  }
+}
+
+/* =================== FICHA =================== */
+function resumenPorAnio(eventos) {
+  const porAnio = {};
+  eventos.forEach(e => { const a = e.fecha.slice(0, 4); (porAnio[a] ||= new Set()).add(e.tipo); });
+  return Object.keys(porAnio).sort().map(a => {
+    const r = RESULTADO_ANIO.find(([t]) => porAnio[a].has(t));
+    return { anio: a, tipo: r ? r[0] : null, txt: r ? r[1] : 'Otros' };
+  });
+}
+
+function pintarFicha(numero) {
+  const v = VISTA.porNumero.get(numero);
+  const cont = $('p-ficha');
+  if (!v) { cont.innerHTML = '<div class="card vacio">No se encontró la vaca ' + esc(numero) + '.</div>'; return; }
+  $('titulo-pantalla').textContent = 'Vaca ' + v.numero;
+  const evs = VISTA.eventosDe.get(numero) || [];
+  const partos = evs.filter(e => e.tipo === 'Parto').length, abortos = evs.filter(e => e.tipo === 'Aborto').length;
+  const anios = resumenPorAnio(evs);
+  const dato = (k, val, ancho) => val ? `<div class="${ancho ? 'ancho' : ''}"><div class="k">${k}</div><div class="v">${esc(val)}</div></div>` : '';
+  cont.innerHTML = `
+    <div class="ficha-grid">
+      <div>
+        <div class="ficha-cab">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div class="lbl">Vaca N°</div>
+            <span class="estado-tag ${v.estado !== 'Activa' ? 'baja' : ''}">${esc(v.estado)}</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+            <div class="n">${esc(v.numero)}</div>
+            <div class="res">${partos} parto${partos === 1 ? '' : 's'}${abortos ? ` · ${abortos} aborto${abortos === 1 ? '' : 's'}` : ''}</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="datos">
+            ${dato('Caravana', v.caravana)}${dato('SENASA', v.senasa)}${dato('Hija de', v.padre)}${dato('Origen', v.origen)}
+            ${dato('Nacimiento', fFecha(v.nacimiento))}${dato('Observaciones', v.observaciones, true)}
+            ${!v.caravana && !v.senasa && !v.padre && !v.origen && !v.nacimiento && !v.observaciones ? '<div class="ancho ayuda">Sin datos cargados.</div>' : ''}
+          </div>
+          ${v.pendiente ? '<div class="pend-tag" style="display:inline-block;margin-top:10px">Por enviar</div>' : ''}
+          ${puedeEditar(v.creadoPor, v.creado) ? '<button class="btn borde chico" style="margin-top:14px" id="b-editar-vaca">Editar datos</button>' : ''}
+        </div>
+        ${anios.length ? `<div class="anios">${anios.map(a => `<div class="anio" style="background:${FONDOS[a.tipo] || '#EEE'}"><b>${a.anio}</b><span style="color:${COLORES[a.tipo] || 'var(--gris)'}">${a.txt}</span></div>`).join('')}</div>` : ''}
+        ${puede('cargar') && v.estado === 'Activa' ? `<button class="btn trigo" id="b-evento-vaca">+ Cargar evento a la ${esc(v.numero)}</button>` : ''}
+      </div>
+      <div>
+        <div class="card">
+          <h2>Historial</h2>
+          ${evs.length ? `<ul class="timeline">${evs.map(e => `
+            <li>
+              <div class="eje"><span class="punto" style="background:${COLORES[e.tipo] || '#888'}"></span><span class="linea"></span></div>
+              <div class="cuerpo">
+                <div class="fecha">${fFecha(e.fecha)}${e.pendiente ? ' · <span class="pend-tag">Por enviar</span>' : ''}</div>
+                <div class="tipo" style="color:${COLORES[e.tipo] || 'inherit'}">${esc(e.tipo)}${e.cria ? ' · ' + esc(e.cria) : ''}</div>
+                ${e.toro ? `<div class="det">Toro: ${esc(e.toro)}</div>` : ''}
+                ${e.detalle ? `<div class="det">${esc(e.detalle)}</div>` : ''}
+                <div class="quien">Cargó ${esc(e.cargadoPor || '')}</div>
+              </div>
+              ${puedeEditar(e.cargadoPor, e.cargado) ? `<button class="editar" data-editar="${esc(e.id)}">Corregir</button>` : ''}
+            </li>`).join('')}</ul>` : '<div class="vacio" style="padding:12px">Todavía no tiene eventos.</div>'}
+        </div>
+      </div>
+    </div>`;
+  const ev = $('b-evento-vaca'); if (ev) ev.onclick = () => ir('evento', { numero: v.numero });
+  const ed = $('b-editar-vaca'); if (ed) ed.onclick = () => ir('vaca', { numero: v.numero });
+  cont.querySelectorAll('[data-editar]').forEach(b => b.onclick = () => ir('evento', { id: b.dataset.editar }));
+}
+
+/* =================== VACA: ALTA / EDICIÓN =================== */
+let vacaEditando = null;
+const CAMPOS_VACA = ['numero', 'caravana', 'senasa', 'padre', 'origen', 'nacimiento', 'observaciones'];
+
+function prepararVaca(numero) {
+  vacaEditando = numero ? VISTA.porNumero.get(numero) : null;
+  $('f-vaca').reset(); mostrarError('v-error', '');
+  $('titulo-pantalla').textContent = vacaEditando ? 'Editar vaca ' + numero : 'Nueva vaca';
+  CAMPOS_VACA.forEach(c => $('v-' + c).value = vacaEditando ? (vacaEditando[c] || '') : '');
+  if (!vacaEditando && actual.params.nuevoNumero) $('v-numero').value = actual.params.nuevoNumero;
+  $('v-numero').readOnly = !!vacaEditando;
+  $('v-numero-ayuda').textContent = vacaEditando ? 'El número no se puede cambiar.' : 'El número con el que la identificás en el campo.';
+  $('v-estado-wrap').classList.toggle('oculto', !(vacaEditando && puede('editar')));
+  $('v-estado').value = vacaEditando ? vacaEditando.estado : 'Activa';
+  $('v-nacimiento').max = hoyISO();
+  $('b-guardar-vaca').textContent = vacaEditando ? 'Guardar cambios' : 'Guardar vaca';
+  if (!vacaEditando && !$('v-numero').value) setTimeout(() => $('v-numero').focus(), 50);
+}
+
+$('f-vaca').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = {};
+  CAMPOS_VACA.forEach(c => d[c] = $('v-' + c).value.trim());
+  d.numero = normNum(d.numero);
+  if (!d.numero) return mostrarError('v-error', 'Falta el número de vaca.');
+  if (!/^[A-Z0-9-]{1,12}$/.test(d.numero)) return mostrarError('v-error', 'El número solo puede tener números o letras, sin espacios.');
+  if (d.nacimiento && d.nacimiento > hoyISO()) return mostrarError('v-error', 'La fecha de nacimiento no puede ser futura.');
+  if (vacaEditando) {
+    if (puede('editar')) d.estado = $('v-estado').value;
+    encolar('vaca.editar', d);
+    toast('Cambios guardados');
+    history.back();
+  } else {
+    if (VISTA.porNumero.has(d.numero)) return mostrarError('v-error', `Ya existe la vaca ${d.numero}.`);
+    encolar('vaca.crear', d);
+    toast(`Vaca ${d.numero} cargada`);
+    ir('ficha', { numero: d.numero }, true);
+  }
+});
+
+/* =================== EVENTO: ALTA / EDICIÓN =================== */
+let eventoEditando = null, tipoSel = null, criaSel = '';
+let recordado = { fecha: null, tipo: null, toro: '' }; // para cargar varias vacas seguidas
+
+function pintarTipos() {
+  $('e-tipos').innerHTML = (DATOS.tipos || Object.keys(COLORES)).map(t =>
+    `<button type="button" data-t="${esc(t)}" style="--c:${COLORES[t] || '#666'}" class="${t === tipoSel ? 'sel' : ''}" aria-pressed="${t === tipoSel}"><span class="p"></span>${esc(t)}</button>`).join('');
+  $('e-tipos').querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tipoSel = b.dataset.t; pintarTipos(); camposSegunTipo(); });
+}
+function camposSegunTipo() {
+  $('e-toro-wrap').classList.toggle('oculto', !(tipoSel === 'Inseminación' || tipoSel === 'Servicio natural'));
+  $('e-cria-wrap').classList.toggle('oculto', tipoSel !== 'Parto');
+}
+$('e-cria').querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => {
+  criaSel = criaSel === b.dataset.v ? '' : b.dataset.v;
+  $('e-cria').querySelectorAll('[data-v]').forEach(x => x.classList.toggle('sel', x.dataset.v === criaSel));
+}));
+
+function pistaVaca() {
+  const n = normNum($('e-numero').value), p = $('e-pista');
+  if (!n) { p.classList.add('oculto'); return; }
+  const v = VISTA.porNumero.get(n);
+  p.classList.remove('oculto');
+  if (v) {
+    const e = ultimoEvento(n);
+    p.className = 'pista ' + (v.estado === 'Activa' ? 'ok' : 'mal');
+    p.innerHTML = `<b>Vaca ${esc(n)}</b>${v.caravana ? ' · Car. ' + esc(v.caravana) : ''}${v.estado !== 'Activa' ? ' · <b>' + esc(v.estado) + '</b>' : ''}<br>Último: ${e ? esc(e.tipo) + ' el ' + fFecha(e.fecha) : 'sin eventos'}`;
+  } else {
+    p.className = 'pista mal';
+    p.innerHTML = `La vaca <b>${esc(n)}</b> no está cargada. <button type="button" class="btn link" id="b-alta-desde-evento">Darla de alta</button>`;
+    $('b-alta-desde-evento').onclick = () => ir('vaca', { nuevoNumero: n });
+  }
+}
+$('e-numero').addEventListener('input', pistaVaca);
+
+function prepararEvento(params) {
+  eventoEditando = params.id ? VISTA.eventos.find(e => e.id === params.id) : null;
+  if (params.id && !eventoEditando) { toast('Ese evento ya no existe'); volver(); return; }
+  mostrarError('e-error', '');
+  const e = eventoEditando;
+  $('titulo-pantalla').textContent = e ? 'Corregir evento' : 'Cargar evento';
+  $('e-numero').value = e ? e.numero : (params.numero || '');
+  $('e-numero').readOnly = !!e;
+  $('e-fecha').value = e ? e.fecha : (recordado.fecha || hoyISO());
+  $('e-fecha').max = hoyISO();
+  tipoSel = e ? e.tipo : recordado.tipo;
+  criaSel = e ? (e.cria || '') : '';
+  $('e-toro').value = e ? (e.toro || '') : recordado.toro;
+  $('e-detalle').value = e ? (e.detalle || '') : '';
+  $('e-cria').querySelectorAll('[data-v]').forEach(x => x.classList.toggle('sel', x.dataset.v === criaSel));
+  pintarTipos(); camposSegunTipo(); pistaVaca();
+  $('b-guardar-evento').textContent = e ? 'Guardar corrección' : 'Guardar';
+  $('b-borrar-evento').classList.toggle('oculto', !e);
+  $('e-ayuda-seguir').classList.toggle('oculto', !!e);
+  if (!e && !params.numero) setTimeout(() => $('e-numero').focus(), 50);
+}
+
+$('f-evento').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const numero = normNum($('e-numero').value), fecha = $('e-fecha').value;
+  const v = VISTA.porNumero.get(numero);
+  if (!numero) return mostrarError('e-error', 'Falta el número de vaca.');
+  if (!v) return mostrarError('e-error', `La vaca ${numero} no está cargada. Dala de alta primero.`);
+  if (!fecha) return mostrarError('e-error', 'Falta la fecha.');
+  if (fecha > hoyISO()) return mostrarError('e-error', 'La fecha no puede ser futura.');
+  if (!tipoSel) return mostrarError('e-error', 'Elegí qué pasó.');
+  if (!eventoEditando && v.estado !== 'Activa' && !confirm(`La vaca ${numero} figura como ${v.estado}. ¿Cargar el evento igual?`)) return;
+  const datos = {
+    numero, fecha, tipo: tipoSel,
+    toro: (tipoSel === 'Inseminación' || tipoSel === 'Servicio natural') ? $('e-toro').value.trim() : '',
+    cria: tipoSel === 'Parto' ? criaSel : '',
+    detalle: $('e-detalle').value.trim()
+  };
+  mostrarError('e-error', '');
+  if (eventoEditando) {
+    encolar('evento.editar', { id: eventoEditando.id, ...datos });
+    toast('Corrección guardada');
+    history.back();
+  } else {
+    encolar('evento.crear', { id: uid(), ...datos });
+    recordado = { fecha, tipo: tipoSel, toro: datos.toro };
+    toast(`${tipoSel} cargado a la vaca ${numero}`);
+    if (actual.params.numero) { history.back(); return; }
+    // Listo para la próxima vaca
+    $('e-numero').value = ''; $('e-detalle').value = ''; criaSel = '';
+    $('e-cria').querySelectorAll('[data-v]').forEach(x => x.classList.remove('sel'));
+    pistaVaca(); $('e-numero').focus();
+  }
+});
+
+$('b-borrar-evento').addEventListener('click', () => {
+  const e = eventoEditando;
+  if (!confirm(`¿Borrar "${e.tipo}" del ${fFecha(e.fecha)} de la vaca ${e.numero}?`)) return;
+  encolar('evento.borrar', { id: e.id });
+  toast('Evento borrado');
+  history.back();
+});
 
 /* =================== CAMBIAR CLAVE =================== */
 function prepararClave() {
@@ -474,7 +1049,8 @@ function prepararClave() {
   $('b-salir-clave').classList.toggle('oculto', !obligatoria);
   document.querySelector('nav.menu').classList.toggle('oculto', obligatoria);
   $('b-cuenta').classList.toggle('oculto', obligatoria);
-  $('b-volver').classList.toggle('oculto', obligatoria);
+  $('b-sync').classList.toggle('oculto', obligatoria);
+  if (obligatoria) $('b-volver').classList.add('oculto');
 }
 
 $('f-clave').addEventListener('submit', async e => {
@@ -487,11 +1063,12 @@ $('f-clave').addEventListener('submit', async e => {
   try {
     const d = await api('cambiarClave', { actual: actualC, nueva });
     setSesion(d);
-    document.querySelector('nav.menu').classList.remove('oculto');
-    $('b-cuenta').classList.remove('oculto');
+    ['nav.menu'].forEach(s => document.querySelector(s).classList.remove('oculto'));
+    $('b-cuenta').classList.remove('oculto'); $('b-sync').classList.remove('oculto');
     pintarUsuario();
     toast('Contraseña actualizada');
-    ir('inicio');
+    ir('inicio', {}, true);
+    sincronizar();
   } catch (err) {
     mostrarError('clave-error', err.message);
   } finally {
@@ -554,7 +1131,7 @@ $('f-usuario').addEventListener('submit', async e => {
     if (editando) {
       await api('editarUsuario', { usuario: editando.usuario, datos: { nombre: datos.nombre, rol: datos.rol, activo: $('u-activo').checked } });
       toast('Cambios guardados');
-      ir('usuarios');
+      history.back();
     } else {
       const d = await api('crearUsuario', { datos });
       mostrarTemporal(d.usuario, d.claveTemporal, true);
@@ -585,7 +1162,7 @@ function mostrarTemporal(u, clave, nuevo) {
   $('t-copiar').onclick = () => navigator.clipboard?.writeText(msg).then(() => toast('Copiado'), () => toast('No se pudo copiar'));
   $('d-temporal').showModal();
 }
-$('t-cerrar').addEventListener('click', () => { $('d-temporal').close(); ir('usuarios'); });
+$('t-cerrar').addEventListener('click', () => { $('d-temporal').close(); ir('usuarios', {}, true); });
 
 /* =================== REGISTRO (admin) =================== */
 async function cargarRegistro() {
@@ -601,8 +1178,12 @@ async function cargarRegistro() {
   }
 }
 
-/* =================== INICIO =================== */
+/* =================== ARRANQUE =================== */
 document.querySelectorAll('[data-establecimiento]').forEach(el => el.textContent = CONFIG.ESTABLECIMIENTO);
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW', e));
+}
 
 (function iniciar() {
   if (CONFIG.API_URL.startsWith('PEGAR')) {
@@ -614,7 +1195,7 @@ document.querySelectorAll('[data-establecimiento]').forEach(el => el.textContent
   if (SESION && SESION.expira > Date.now()) {
     entrarApp();
     // Revalida en segundo plano (si cambió el rol o lo desactivaron, se entera)
-    api('sesion').then(d => { setSesion(d); pintarUsuario(); }).catch(() => {});
+    api('sesion').then(d => { setSesion(d); pintarUsuario(); refrescarPantalla(); }).catch(() => {});
   } else {
     if (SESION) guardar('lg_sesion', null);
     SESION = null;
